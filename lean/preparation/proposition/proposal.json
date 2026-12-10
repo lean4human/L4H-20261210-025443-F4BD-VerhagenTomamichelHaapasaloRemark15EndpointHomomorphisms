@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $x=(A,B)$ for a pair of positive semidefinite matrices on a finite-dimensional complex Hilbert space $\\bigoplus_i H_i$, with $A=\\bigoplus_i u_i u_i^*$ and $B=\\bigoplus_i v_i v_i^*$. The pair is everywhere overlapping if in each block $\\langle u_i,v_i\\rangle\\ne 0$ or $u_i=v_i=0$. Both input and output pairs must satisfy this condition. Their dimensions and block decompositions may vary, and their traces need not be one.",
+      "id": "finite-flat-blocks",
+      "lean_fragment": "structure VerhagenFlatPair where\n  n : ℕ\n  d : Fin n → ℕ\n  α : (i : Fin n) → Fin (d i) → ℂ\n  β : (i : Fin n) → Fin (d i) → ℂ\n\nabbrev VerhagenFlatPair.Index (x : VerhagenFlatPair) :=\n  Σ i : Fin x.n, Fin (x.d i)\n\nnoncomputable def VerhagenFlatPair.A (x : VerhagenFlatPair) :\n    Matrix x.Index x.Index ℂ :=\n  blockDiagonal' fun i => vecMulVec (x.α i) (star (x.α i))\n\nnoncomputable def VerhagenFlatPair.B (x : VerhagenFlatPair) :\n    Matrix x.Index x.Index ℂ :=\n  blockDiagonal' fun i => vecMulVec (x.β i) (star (x.β i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x=(A,B)$ for a pair of positive semidefinite matrices on a finite-dimensional complex Hilbert space $\\bigoplus_i H_i$, with $A=\\bigoplus_i u_i u_i^*$ and $B=\\bigoplus_i v_i v_i^*$. The pair is everywhere overlapping if in each block $\\langle u_i,v_i\\rangle\\ne 0$ or $u_i=v_i=0$. Both input and output pairs must satisfy this condition. Their dimensions and block decompositions may vary, and their traces need not be one.",
+      "id": "everywhere-overlapping",
+      "lean_fragment": "/-- Eqs. (33)–(34) on each block. -/\ndef VerhagenFlatPair.IsEverywhereOverlapping (x : VerhagenFlatPair) : Prop :=\n  ∀ i, star (x.α i) ⬝ᵥ x.β i ≠ 0 ∨ (x.α i = 0 ∧ x.β i = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On an everywhere-overlapping flat pair $x$, let $p_i=\\|u_i\\|^2$ and $q_i=\\|v_i\\|^2$. For each nonzero block put $r_i=|\\langle u_i,v_i\\rangle|^2/(p_iq_i)$. Consider the homomorphisms of the forms in Eqs. (84) and (85)",
+      "id": "weights-and-squared-overlap",
+      "lean_fragment": "noncomputable def VerhagenFlatPair.p (x : VerhagenFlatPair) (i : Fin x.n) : ℝ :=\n  (star (x.α i) ⬝ᵥ x.α i).re\n\nnoncomputable def VerhagenFlatPair.q (x : VerhagenFlatPair) (i : Fin x.n) : ℝ :=\n  (star (x.β i) ⬝ᵥ x.β i).re\n\nnoncomputable def VerhagenFlatPair.overlapSq (x : VerhagenFlatPair) (i : Fin x.n) : ℝ :=\n  Complex.normSq (star (x.α i) ⬝ᵥ x.β i) / (x.p i * x.q i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These block decompositions are representatives of $\\mathcal{S}_{\\mathrm{e.o.}}$ under the equivalence in Eq. (36). An empty decomposition also represents the zero pair.",
+      "id": "representatives-and-zero",
+      "lean_fragment": "/-- A finite pair of rank-at-most-one block decompositions, as in Eqs. (30)–(31).\nThe empty decomposition also represents the zero pair. -/\nstructure VerhagenFlatPair where\n  n : ℕ\n  d : Fin n → ℕ\n  α : (i : Fin n) → Fin (d i) → ℂ\n  β : (i : Fin n) → Fin (d i) → ℂ\n\nabbrev VerhagenFlatPair.Index (x : VerhagenFlatPair) :=\n  Σ i : Fin x.n, Fin (x.d i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $y=(C,D)$, write $x\\succeq y$ if one completely positive trace-preserving linear map $E$ satisfies $E(A)=C$ and $E(B)=D$. Monotonicity in the usual order means $\\Phi(y)\\le\\Phi(x)$ whenever $x\\succeq y$. In the opposite order it means $\\Phi(x)\\le\\Phi(y)$.",
+      "id": "common-trace-preserving-channel",
+      "lean_fragment": "/-- A single completely positive, trace-preserving linear map acts on both matrices. -/\ndef VerhagenFlatPair.Majorizes (x y : VerhagenFlatPair) : Prop :=\n  ∃ E : CompletelyPositiveMap (CStarMatrix x.Index x.Index ℂ)\n      (CStarMatrix y.Index y.Index ℂ),\n    (∀ R, Matrix.trace (E R) = Matrix.trace R) ∧\n      E (CStarMatrix.ofMatrix x.A) = CStarMatrix.ofMatrix y.A ∧\n      E (CStarMatrix.ofMatrix x.B) = CStarMatrix.ofMatrix y.B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On an everywhere-overlapping flat pair $x$, let $p_i=\\|u_i\\|^2$ and $q_i=\\|v_i\\|^2$. For each nonzero block put $r_i=|\\langle u_i,v_i\\rangle|^2/(p_iq_i)$. Consider the homomorphisms of the forms in Eqs. (84) and (85)\n$$\n\\Phi_{\\alpha,z}(x)=\\sum_{i:\\,p_iq_i>0} p_i^\\alpha q_i^{1-\\alpha}r_i^z,\n\\qquad\n\\Phi_z^{\\mathbb{T}}(x)=\\max_{i:\\,p_iq_i>0} r_i^z.\n$$\nA zero block contributes zero, and the tropical maximum is zero when there are no nonzero blocks.",
+      "id": "real-sum",
+      "lean_fragment": "/-- Eq. (84), with a zero contribution from the zero blocks. -/\nnoncomputable def VerhagenFlatPair.Phi (a z : ℝ) (x : VerhagenFlatPair) : ℝ :=\n  ∑ i, if star (x.α i) ⬝ᵥ x.β i = 0 then 0 else\n    x.p i ^ a * x.q i ^ (1 - a) * x.overlapSq i ^ z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi_z^{\\mathbb{T}}(x)=\\max_{i:\\,p_iq_i>0} r_i^z.\n$$\nA zero block contributes zero, and the tropical maximum is zero when there are no nonzero blocks.",
+      "id": "tropical-maximum",
+      "lean_fragment": "/-- Eq. (85), with value zero on the zero pair. -/\nnoncomputable def VerhagenFlatPair.PhiT (z : ℝ) (x : VerhagenFlatPair) : ℝ :=\n  Finset.univ.fold max 0 fun i => if star (x.α i) ⬝ᵥ x.β i = 0 then 0 else x.overlapSq i ^ z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $y=(C,D)$, write $x\\succeq y$ if one completely positive trace-preserving linear map $E$ satisfies $E(A)=C$ and $E(B)=D$. Monotonicity in the usual order means $\\Phi(y)\\le\\Phi(x)$ whenever $x\\succeq y$. In the opposite order it means $\\Phi(x)\\le\\Phi(y)$.",
+      "id": "two-order-directions",
+      "lean_fragment": "def VerhagenFlatPair.IsMonotone (Φ : VerhagenFlatPair → ℝ) : Prop :=\n  ∀ x y : VerhagenFlatPair, x.IsEverywhereOverlapping → y.IsEverywhereOverlapping →\n    x.Majorizes y → Φ y ≤ Φ x\n\ndef VerhagenFlatPair.IsMonotoneOp (Φ : VerhagenFlatPair → ℝ) : Prop :=\n  ∀ x y : VerhagenFlatPair, x.IsEverywhereOverlapping → y.IsEverywhereOverlapping →\n    x.Majorizes y → Φ x ≤ Φ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every $\\alpha\\in\\{0,1\\}$ and every real $z<1$ with $z\\ne 0$, $\\Phi_{\\alpha,z}$ fails monotonicity both into $\\mathbb{R}_+$ and into $\\mathbb{R}_+^{\\mathrm{op}}$.",
+      "id": "real-endpoint-failures",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ a : ℝ, (a = 0 ∨ a = 1) → ∀ z : ℝ, z < 1 → z ≠ 0 →\n    ¬ VerhagenFlatPair.IsMonotone (VerhagenFlatPair.Phi a z) ∧\n      ¬ VerhagenFlatPair.IsMonotoneOp (VerhagenFlatPair.Phi a z)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every real $z<0$, $\\Phi_z^{\\mathbb{T}}$ fails monotonicity into $\\mathbb{T}\\mathbb{R}_+$ with its usual order.",
+      "id": "negative-tropical-failure",
+      "lean_fragment": "  ∀ z : ℝ, z < 0 → ¬ VerhagenFlatPair.IsMonotone (VerhagenFlatPair.PhiT z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $z=0$ the two real endpoint formulas give $\\operatorname{tr} B$ and $\\operatorname{tr} A$, respectively. A trace-preserving channel leaves these values equal on the input and output.",
+      "id": "zero-exponent-boundary",
+      "lean_fragment": "/-- The pointwise failure of monotonicity suggested in Remark 15.\nThe real endpoints at z = 0 give trace maps. -/\ndef wishpool_target_prop : Prop :=\n  (∀ a : ℝ, (a = 0 ∨ a = 1) → ∀ z : ℝ, z < 1 → z ≠ 0 →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f84213ea625ce1afa38eb3f8966f86f59e2ef489",
+  "reading": {
+    "en": {
+      "contribution": "The fixed Lean target spells out the domain and common channel and states the failure in each of the two real orders and in the usual tropical order for every relevant parameter. An existing TrureTuring declaration supplies the proof of this positive conjunction.",
+      "credit": "Frits Verhagen, Marco Tomamichel and Erkka Haapasalo formulate the question and propose the negative answer in Remark 15 of arXiv:2507.07520v3. TrureTuring's fixed Lean result proves the quantified claim. The submitted adapter cites that result and transfers it to the frozen target.",
+      "motivation": "Data processing for arbitrary quantum-state pairs leaves open the same question on the smaller everywhere-overlapping block domain. The order of these map values determines whether they supply necessary inequalities for comparisons of such pairs.",
+      "statement": "On an everywhere-overlapping flat pair $x$, let $p_i=\\|u_i\\|^2$ and $q_i=\\|v_i\\|^2$. For each nonzero block put $r_i=|\\langle u_i,v_i\\rangle|^2/(p_iq_i)$. Consider the homomorphisms of the forms in Eqs. (84) and (85)\n$$\n\\Phi_{\\alpha,z}(x)=\\sum_{i:\\,p_iq_i>0} p_i^\\alpha q_i^{1-\\alpha}r_i^z,\n\\qquad\n\\Phi_z^{\\mathbb{T}}(x)=\\max_{i:\\,p_iq_i>0} r_i^z.\n$$\nA zero block contributes zero, and the tropical maximum is zero when there are no nonzero blocks.\n\nRemark 15 asks about the monotonicity of these maps under the channel preorder. The authors propose that all of the following failures occur.\n\n1. For every $\\alpha\\in\\{0,1\\}$ and every real $z<1$ with $z\\ne 0$, $\\Phi_{\\alpha,z}$ fails monotonicity both into $\\mathbb{R}_+$ and into $\\mathbb{R}_+^{\\mathrm{op}}$.\n2. For every real $z<0$, $\\Phi_z^{\\mathbb{T}}$ fails monotonicity into $\\mathbb{T}\\mathbb{R}_+$ with its usual order.\n\nAt $z=0$ the two real endpoint formulas give $\\operatorname{tr} B$ and $\\operatorname{tr} A$, respectively. A trace-preserving channel leaves these values equal on the input and output.",
+      "title": "Verhagen–Tomamichel–Haapasalo’s monotonicity question for endpoint homomorphisms of everywhere-overlapping flat pairs"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确所用的分块定义域与公共保迹信道，并对每个许可参数给出两个实数目标序及通常热带序的相应非单调性义务。已登记的 TrureTuring 声明证明这三个量化义务。",
+      "credit": "Frits Verhagen、Marco Tomamichel 和 Erkka Haapasalo 在 arXiv:2507.07520v3 的备注 15 中提出问题并给出负面猜测。TrureTuring 的固定 Lean 定理证明该量化结论，候选解答将它转用于冻结目标。",
+      "motivation": "一般量子态对上的数据处理反例仍留下受限定义域的问题。判定这些同态在处处重叠平坦对上的单调性，可以确定各参数给出的映射值是否提供相应优序化比较的必要不等式。",
+      "statement": "对处处重叠的平坦对 $x$，令 $p_i=\\|u_i\\|^2$、$q_i=\\|v_i\\|^2$。在每个非零块上置 $r_i=|\\langle u_i,v_i\\rangle|^2/(p_iq_i)$。考虑具有式 (84) 和 (85) 形式的同态\n$$\n\\Phi_{\\alpha,z}(x)=\\sum_{i:\\,p_iq_i>0} p_i^\\alpha q_i^{1-\\alpha}r_i^z,\n\\qquad\n\\Phi_z^{\\mathbb{T}}(x)=\\max_{i:\\,p_iq_i>0} r_i^z.\n$$\n零块的贡献为零。若无非零块，热带最大值取零。\n\n备注 15 询问这些映射在量子信道预序下是否单调。作者猜测下列结论同时成立。\n\n1. 对每个 $\\alpha\\in\\{0,1\\}$ 和每个满足 $z<1$、$z\\ne 0$ 的实数 $z$，$\\Phi_{\\alpha,z}$ 对通常序 $\\mathbb{R}_+$ 和反序 $\\mathbb{R}_+^{\\mathrm{op}}$ 均不单调。\n2. 对每个实数 $z<0$，$\\Phi_z^{\\mathbb{T}}$ 对通常序 $\\mathbb{T}\\mathbb{R}_+$ 不单调。\n\n在 $z=0$ 时，两个实数端点公式分别给出 $\\operatorname{tr} B$ 和 $\\operatorname{tr} A$。保迹信道使这两个值在输入和输出上各自相等。",
+      "title": "Verhagen–Tomamichel–Haapasalo 关于处处重叠平坦对的端点同态单调性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-025443-F4BD-VerhagenTomamichelHaapasaloRemark15EndpointHomomorphisms",
+  "review_scope": {
+    "boundary_cases": "Zero blocks are omitted from the effective sum and max, with value zero on the zero pair. The real exponent zero yields trace B and trace A at a equal to zero and one, respectively, and the common channel preserves each with equality.",
+    "correspondence": {
+      "conclusion": "The proposition is the conjunction of pointwise failures of the two real order predicates for every eligible endpoint and exponent and of the usual tropical order predicate for every finite negative exponent.",
+      "correspondence": "The block-vector record models coordinates in each Hilbert space. Nonzero overlaps select exactly the displayed nonzero blocks. The usual and opposite inequalities occur in the correct orientations, and each accounts for the same common-channel relation.",
+      "definitions": "Section 4.1 supplies finite rank-at-most-one block pairs, the everywhere-overlap disjunction, the shared channel relation and equivalence of representatives. Eqs. (37), (84) and (85) identify the weights and overlap used in the sum and maximum.",
+      "hypotheses": "The input and output are both everywhere overlapping and their Hilbert spaces may differ. A single completely positive trace-preserving map acts on both matrices. The real endpoint cases require z below one and nonzero, and the tropical case requires z negative.",
+      "reviewer": "site-review-AWzQhV0i-w8cJRixZ-fSXa-2jwsyB9yPDTdpz_15YxI",
+      "scope": "The frozen proposition records the endpoint and finite negative tropical families in Remark 15. The authors separately discuss nonzero derivations and the reverse tropical order, and §6 mentions a limiting formulation. The real exponent zero is the trace-map boundary.",
+      "source_statement": "The first paragraph of Remark 15, p. 21, asks about the real maps of Eq. (84) at a equal to zero or one with z below one in both real orders, and the negative-exponent version of Eq. (85) in the usual tropical order. It suggests that these additional maps fail monotonicity."
+    },
+    "dependencies": "The source reading uses §4.1, Eqs. (30)–(37), §4.3, Eqs. (84)–(85), Remarks 14–15 and the §6 discussion. The target imports Mathlib for complex matrices, complete positivity, trace, finite sums, maximum and real powers.",
+    "domains": "The source is the everywhere-overlapping semiring on finite complex matrix pairs, with arbitrary traces and dimensions. Lean works with the block representatives and compares real values whose restrictions to the domain are nonnegative.",
+    "nonvacuity": "Identical nonzero vectors in a common one-dimensional block give an admissible pair and an identity comparison. The real exponent range contains both negative exponents and positive exponents below one, and the tropical range contains every negative real.",
+    "preparer": "site-publication-f84213ea625ce1afa38eb3f8966f86f59e2ef489",
+    "reviewer": "site-review-AWzQhV0i-w8cJRixZ-fSXa-2jwsyB9yPDTdpz_15YxI",
+    "source_sha256": "8da65288eaf24069956288d86c421617964f3a7da304b18839d2a5a03e31c177",
+    "target_digest": "357ac3f9379fc0eaadff581c94eff9bfa628d65633c99568c11872dc032c6bea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frits Verhagen",
+      "Marco Tomamichel",
+      "Erkka Haapasalo"
+    ],
+    "locator": "§4.3, Remark 15, pp. 21–22, especially the first paragraph on p. 21. The domain and preorder are in §4.1, pp. 9–10, Eqs. (30)–(37). The map formulas are in Eqs. (84)–(85), pp. 16–17, with the zero-block convention in Remark 14.",
+    "path": "README.md",
+    "prior_credit": "Verhagen, Tomamichel and Haapasalo pose the monotonicity questions and suggest a negative answer in Remark 15. TrureTuring’s fixed Lean declaration proves failure in both real target orders for each stated nonzero endpoint parameter and in the usual tropical order for each negative exponent.",
+    "revision": "f84213ea625ce1afa38eb3f8966f86f59e2ef489",
+    "sha256": "8da65288eaf24069956288d86c421617964f3a7da304b18839d2a5a03e31c177"
+  },
+  "source_digest": "8da65288eaf24069956288d86c421617964f3a7da304b18839d2a5a03e31c177",
+  "sources": {
+    "README.md": {
+      "sha256": "8da65288eaf24069956288d86c421617964f3a7da304b18839d2a5a03e31c177"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\n/-- A finite pair of rank-at-most-one block decompositions, as in Eqs. (30)–(31).\nThe empty decomposition also represents the zero pair. -/\nstructure VerhagenFlatPair where\n  n : ℕ\n  d : Fin n → ℕ\n  α : (i : Fin n) → Fin (d i) → ℂ\n  β : (i : Fin n) → Fin (d i) → ℂ\n\nabbrev VerhagenFlatPair.Index (x : VerhagenFlatPair) :=\n  Σ i : Fin x.n, Fin (x.d i)\n\nnoncomputable def VerhagenFlatPair.A (x : VerhagenFlatPair) :\n    Matrix x.Index x.Index ℂ :=\n  blockDiagonal' fun i => vecMulVec (x.α i) (star (x.α i))\n\nnoncomputable def VerhagenFlatPair.B (x : VerhagenFlatPair) :\n    Matrix x.Index x.Index ℂ :=\n  blockDiagonal' fun i => vecMulVec (x.β i) (star (x.β i))\n\n/-- Eqs. (33)–(34) on each block. -/\ndef VerhagenFlatPair.IsEverywhereOverlapping (x : VerhagenFlatPair) : Prop :=\n  ∀ i, star (x.α i) ⬝ᵥ x.β i ≠ 0 ∨ (x.α i = 0 ∧ x.β i = 0)\n\nnoncomputable def VerhagenFlatPair.p (x : VerhagenFlatPair) (i : Fin x.n) : ℝ :=\n  (star (x.α i) ⬝ᵥ x.α i).re\n\nnoncomputable def VerhagenFlatPair.q (x : VerhagenFlatPair) (i : Fin x.n) : ℝ :=\n  (star (x.β i) ⬝ᵥ x.β i).re\n\nnoncomputable def VerhagenFlatPair.overlapSq (x : VerhagenFlatPair) (i : Fin x.n) : ℝ :=\n  Complex.normSq (star (x.α i) ⬝ᵥ x.β i) / (x.p i * x.q i)\n\n/-- A single completely positive, trace-preserving linear map acts on both matrices. -/\ndef VerhagenFlatPair.Majorizes (x y : VerhagenFlatPair) : Prop :=\n  ∃ E : CompletelyPositiveMap (CStarMatrix x.Index x.Index ℂ)\n      (CStarMatrix y.Index y.Index ℂ),\n    (∀ R, Matrix.trace (E R) = Matrix.trace R) ∧\n      E (CStarMatrix.ofMatrix x.A) = CStarMatrix.ofMatrix y.A ∧\n      E (CStarMatrix.ofMatrix x.B) = CStarMatrix.ofMatrix y.B\n\n/-- Eq. (84), with a zero contribution from the zero blocks. -/\nnoncomputable def VerhagenFlatPair.Phi (a z : ℝ) (x : VerhagenFlatPair) : ℝ :=\n  ∑ i, if star (x.α i) ⬝ᵥ x.β i = 0 then 0 else\n    x.p i ^ a * x.q i ^ (1 - a) * x.overlapSq i ^ z\n\n/-- Eq. (85), with value zero on the zero pair. -/\nnoncomputable def VerhagenFlatPair.PhiT (z : ℝ) (x : VerhagenFlatPair) : ℝ :=\n  Finset.univ.fold max 0 fun i => if star (x.α i) ⬝ᵥ x.β i = 0 then 0 else x.overlapSq i ^ z\n\ndef VerhagenFlatPair.IsMonotone (Φ : VerhagenFlatPair → ℝ) : Prop :=\n  ∀ x y : VerhagenFlatPair, x.IsEverywhereOverlapping → y.IsEverywhereOverlapping →\n    x.Majorizes y → Φ y ≤ Φ x\n\ndef VerhagenFlatPair.IsMonotoneOp (Φ : VerhagenFlatPair → ℝ) : Prop :=\n  ∀ x y : VerhagenFlatPair, x.IsEverywhereOverlapping → y.IsEverywhereOverlapping →\n    x.Majorizes y → Φ x ≤ Φ y\n\n/-- The pointwise failure of monotonicity suggested in Remark 15.\nThe real endpoints at z = 0 give trace maps. -/\ndef wishpool_target_prop : Prop :=\n  (∀ a : ℝ, (a = 0 ∨ a = 1) → ∀ z : ℝ, z < 1 → z ≠ 0 →\n    ¬ VerhagenFlatPair.IsMonotone (VerhagenFlatPair.Phi a z) ∧\n      ¬ VerhagenFlatPair.IsMonotoneOp (VerhagenFlatPair.Phi a z)) ∧\n  ∀ z : ℝ, z < 0 → ¬ VerhagenFlatPair.IsMonotone (VerhagenFlatPair.PhiT z)\n",
+    "state": "preparing",
+    "target_digest": "357ac3f9379fc0eaadff581c94eff9bfa628d65633c99568c11872dc032c6bea"
+  },
+  "target_id": "proposition"
+}

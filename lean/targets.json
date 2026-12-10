@@ -24,6 +24,30 @@
           "value": "本题检验数据处理性质在受限的平坦对定义域上是否成立，判定这些候选同态所对应的参数能否在该域上给出优序化的必要不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero blocks are omitted from the effective sum and max, with value zero on the zero pair. The real exponent zero yields trace B and trace A at a equal to zero and one, respectively, and the common channel preserves each with equality.",
+        "correspondence": {
+          "conclusion": "The proposition is the conjunction of pointwise failures of the two real order predicates for every eligible endpoint and exponent and of the usual tropical order predicate for every finite negative exponent.",
+          "correspondence": "The block-vector record models coordinates in each Hilbert space. Nonzero overlaps select exactly the displayed nonzero blocks. The usual and opposite inequalities occur in the correct orientations, and each accounts for the same common-channel relation.",
+          "definitions": "Section 4.1 supplies finite rank-at-most-one block pairs, the everywhere-overlap disjunction, the shared channel relation and equivalence of representatives. Eqs. (37), (84) and (85) identify the weights and overlap used in the sum and maximum.",
+          "hypotheses": "The input and output are both everywhere overlapping and their Hilbert spaces may differ. A single completely positive trace-preserving map acts on both matrices. The real endpoint cases require z below one and nonzero, and the tropical case requires z negative.",
+          "reviewer": "site-review-AWzQhV0i-w8cJRixZ-fSXa-2jwsyB9yPDTdpz_15YxI",
+          "scope": "The frozen proposition records the endpoint and finite negative tropical families in Remark 15. The authors separately discuss nonzero derivations and the reverse tropical order, and §6 mentions a limiting formulation. The real exponent zero is the trace-map boundary.",
+          "source_statement": "The first paragraph of Remark 15, p. 21, asks about the real maps of Eq. (84) at a equal to zero or one with z below one in both real orders, and the negative-exponent version of Eq. (85) in the usual tropical order. It suggests that these additional maps fail monotonicity."
+        },
+        "dependencies": "The source reading uses §4.1, Eqs. (30)–(37), §4.3, Eqs. (84)–(85), Remarks 14–15 and the §6 discussion. The target imports Mathlib for complex matrices, complete positivity, trace, finite sums, maximum and real powers.",
+        "domains": "The source is the everywhere-overlapping semiring on finite complex matrix pairs, with arbitrary traces and dimensions. Lean works with the block representatives and compares real values whose restrictions to the domain are nonnegative.",
+        "evidence": {
+          "audit_sha256": "222276aed27de5f1be5d95ffaf94ee58cae39bedd231ec8513ab3732dd0b7c7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f75453c05ffd6967432e279d4c0abbd340a33f744d7ec565e22ebaa70c49eef"
+        },
+        "nonvacuity": "Identical nonzero vectors in a common one-dimensional block give an admissible pair and an identity comparison. The real exponent range contains both negative exponents and positive exponents below one, and the tropical range contains every negative real.",
+        "preparer": "site-publication-f84213ea625ce1afa38eb3f8966f86f59e2ef489",
+        "reviewer": "site-review-AWzQhV0i-w8cJRixZ-fSXa-2jwsyB9yPDTdpz_15YxI",
+        "source_sha256": "8da65288eaf24069956288d86c421617964f3a7da304b18839d2a5a03e31c177",
+        "target_digest": "357ac3f9379fc0eaadff581c94eff9bfa628d65633c99568c11872dc032c6bea"
+      },
       "source": {
         "authors": [
           "Frits Verhagen",
@@ -36,7 +60,7 @@
         "revision": "f84213ea625ce1afa38eb3f8966f86f59e2ef489",
         "sha256": "8da65288eaf24069956288d86c421617964f3a7da304b18839d2a5a03e31c177"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "357ac3f9379fc0eaadff581c94eff9bfa628d65633c99568c11872dc032c6bea"
     }
   }
