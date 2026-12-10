@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-025443-F4BD-VerhagenTomamichelHaapasaloRemark15EndpointHomomorphisms",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "On an everywhere-overlapping flat pair $x$, let $p_i=\\|u_i\\|^2$ and $q_i=\\|v_i\\|^2$. For each nonzero block put $r_i=|\\langle u_i,v_i\\rangle|^2/(p_iq_i)$. Consider the homomorphisms of the forms in Eqs. (84) and (85)\n$$\n\\Phi_{\\alpha,z}(x)=\\sum_{i:\\,p_iq_i>0} p_i^\\alpha q_i^{1-\\alpha}r_i^z,\n\\qquad\n\\Phi_z^{\\mathbb{T}}(x)=\\max_{i:\\,p_iq_i>0} r_i^z.\n$$\nA zero block contributes zero, and the tropical maximum is zero when there are no nonzero blocks.\n\nRemark 15 asks about the monotonicity of these maps under the channel preorder. The authors propose that all of the following failures occur.\n\n1. For every $\\alpha\\in\\{0,1\\}$ and every real $z<1$ with $z\\ne 0$, $\\Phi_{\\alpha,z}$ fails monotonicity both into $\\mathbb{R}_+$ and into $\\mathbb{R}_+^{\\mathrm{op}}$.\n2. For every real $z<0$, $\\Phi_z^{\\mathbb{T}}$ fails monotonicity into $\\mathbb{T}\\mathbb{R}_+$ with its usual order.\n\nAt $z=0$ the two real endpoint formulas give $\\operatorname{tr} B$ and $\\operatorname{tr} A$, respectively. A trace-preserving channel leaves these values equal on the input and output.",
+          "title": "Verhagen–Tomamichel–Haapasalo’s monotonicity question for endpoint homomorphisms of everywhere-overlapping flat pairs",
+          "value": "The question tests data processing on the restricted flat-pair domain. Ruling out the candidate homomorphisms determines whether their parameters yield necessary inequalities for majorization within that domain."
+        },
+        "zh": {
+          "statement": "对处处重叠的平坦对 $x$，令 $p_i=\\|u_i\\|^2$、$q_i=\\|v_i\\|^2$。在每个非零块上置 $r_i=|\\langle u_i,v_i\\rangle|^2/(p_iq_i)$。考虑具有式 (84) 和 (85) 形式的同态\n$$\n\\Phi_{\\alpha,z}(x)=\\sum_{i:\\,p_iq_i>0} p_i^\\alpha q_i^{1-\\alpha}r_i^z,\n\\qquad\n\\Phi_z^{\\mathbb{T}}(x)=\\max_{i:\\,p_iq_i>0} r_i^z.\n$$\n零块的贡献为零。若无非零块，热带最大值取零。\n\n备注 15 询问这些映射在量子信道预序下是否单调。作者猜测下列结论同时成立。\n\n1. 对每个 $\\alpha\\in\\{0,1\\}$ 和每个满足 $z<1$、$z\\ne 0$ 的实数 $z$，$\\Phi_{\\alpha,z}$ 对通常序 $\\mathbb{R}_+$ 和反序 $\\mathbb{R}_+^{\\mathrm{op}}$ 均不单调。\n2. 对每个实数 $z<0$，$\\Phi_z^{\\mathbb{T}}$ 对通常序 $\\mathbb{T}\\mathbb{R}_+$ 不单调。\n\n在 $z=0$ 时，两个实数端点公式分别给出 $\\operatorname{tr} B$ 和 $\\operatorname{tr} A$。保迹信道使这两个值在输入和输出上各自相等。",
+          "title": "Verhagen–Tomamichel–Haapasalo 关于处处重叠平坦对的端点同态单调性问题",
+          "value": "本题检验数据处理性质在受限的平坦对定义域上是否成立，判定这些候选同态所对应的参数能否在该域上给出优序化的必要不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frits Verhagen",
+          "Marco Tomamichel",
+          "Erkka Haapasalo"
+        ],
+        "locator": "§4.3, Remark 15, pp. 21–22, especially the first paragraph on p. 21. The domain and preorder are in §4.1, pp. 9–10, Eqs. (30)–(37). The map formulas are in Eqs. (84)–(85), pp. 16–17, with the zero-block convention in Remark 14.",
+        "path": "README.md",
+        "prior_credit": "Verhagen, Tomamichel and Haapasalo pose the monotonicity questions and suggest a negative answer in Remark 15. TrureTuring’s fixed Lean declaration proves failure in both real target orders for each stated nonzero endpoint parameter and in the usual tropical order for each negative exponent.",
+        "revision": "f84213ea625ce1afa38eb3f8966f86f59e2ef489",
+        "sha256": "8da65288eaf24069956288d86c421617964f3a7da304b18839d2a5a03e31c177"
+      },
+      "state": "preparing",
+      "target_digest": "357ac3f9379fc0eaadff581c94eff9bfa628d65633c99568c11872dc032c6bea"
+    }
+  }
 }
